@@ -6,7 +6,7 @@
 **Note: for more on cursed item, check the wiki page on this topic**
 
 ## WEARER ONLY FUNCTIONS
-#ariya tip
+
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- |  |
 | help | Effect | Gives general information on the curse |  |  |
