@@ -6,21 +6,27 @@
 **Note: for more on cursed item, check the wiki page on this topic**
 
 ## WEARER ONLY FUNCTIONS
-
+#ariya tip
 | function | type | effect | version |
 | --- | --- | --- | --- |
-| tip | Allows to see one of the game tip |  |  |
+| tip | Effect | Allows to see one of the curse tip you have not seen |  |
+| tip reset | Effect | Resets the list of seen tips |  |
+| help | Effect | Gives general information on the curse |  |
+| showstrikes | Effect | Shows the number of time you have broken the curse. The number can also be modified by a mistress |  |
+| showblacklist | Effect | Shows the accounts you have blacklisted for the curse |  |
+| listsentences | Effect | Gives the list of sentences you have at your disposal|  |
+| quickban | Effect | Bans known trolls and your own blacklist in a room you are admin of |  |
+| eatcommands | Setting | Toggle if it shows valid commands in the wearer's chatlog. Default: OFF |  |
+| restraintvanish | setting | Removes restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
 
 ### Information
-- **NEW** tip //Note: gives an unseen tip from the tip list
-- **NEW** tip reset //Note: re-enables all tips
-- help
-- showstrikes
-- showblacklist
-- listsentences
+
 ### Configurations
-- quickban //Note: bans all known trolls and players in your blacklist from the current room if you are an admin
-- eatcommands //Note: messages containing valid commands will not be shown in the wearer's chatlog
 - restraintvanish //Note: will make the curse remove restraints when item curses are disabled
 - hidedisplay //Note: remove the display icons showing who wears the curse
 - wardrobev2 //Note: this enables the enhanced appearance menu
