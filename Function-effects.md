@@ -35,7 +35,10 @@
 | talk [Target ID] [Sentence ID] | Setting | When your speech is restrained, allows to use one of the preset sentences |  |  |
 
 
-# Fun functions
+### Fun functions
+
+While not linked to the curse directly, those functions are available to those with it active
+
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
 | draw [Number of cards] [Player] | Effect | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
