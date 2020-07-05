@@ -8,7 +8,7 @@
 ## WEARER ONLY FUNCTIONS
 
 | Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- |  |
+| --- | --- | --- | --- | --- |
 | help | Effect | Gives general information on the curse |  |  |
 | tip | Effect | Allows to see one of the curse tip you have not seen |  |  |
 | tip reset | Effect | Resets the list of seen tips |  |  |
