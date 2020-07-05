@@ -6,6 +6,11 @@
 **Note: for more on cursed item, check the wiki page on this topic**
 
 ## WEARER ONLY FUNCTIONS
+
+| function | type | effect | version |
+| --- | --- | --- | --- |
+| tip | Allows to see one of the game tip |  |  |
+
 ### Information
 - **NEW** tip //Note: gives an unseen tip from the tip list
 - **NEW** tip reset //Note: re-enables all tips
