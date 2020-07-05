@@ -7,44 +7,42 @@
 
 ## WEARER ONLY FUNCTIONS
 #ariya tip
-| function | type | effect | version |
-| --- | --- | --- | --- |
-| tip | Effect | Allows to see one of the curse tip you have not seen |  |
-| tip reset | Effect | Resets the list of seen tips |  |
-| help | Effect | Gives general information on the curse |  |
-| showstrikes | Effect | Shows the number of time you have broken the curse. The number can also be modified by a mistress |  |
-| showblacklist | Effect | Shows the accounts you have blacklisted for the curse |  |
-| listsentences | Effect | Gives the list of sentences you have at your disposal|  |
-| quickban | Effect | Bans known trolls and your own blacklist in a room you are admin of |  |
-| eatcommands | Setting | Toggle if it shows valid commands in the wearer's chatlog. Default: OFF |  |
-| restraintvanish | setting | Removes restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- |  |
+| help | Effect | Gives general information on the curse |  |  |
+| tip | Effect | Allows to see one of the curse tip you have not seen |  |  |
+| tip reset | Effect | Resets the list of seen tips |  |  |
+| mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  |
+| owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  |
+| commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  |
+| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room. Default: the character's name |  |  |
+| nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function! |  | X |
+| deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X |
+| wardrobev2 | Setting | Gives access to the enhanced appearance bonus. Default: OFF |  |  |
+| eatcommands | Setting | Toggle if it shows valid commands in the wearer's chatlog. Default: OFF |  |  |
+| isclassic | Setting | Toggle if a disallowed message is still sent, instead of blocked. Default: OFF |  |  |
+| issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  |
+| forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  |
+| restraintvanish | Setting | Removes restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  |
+| hidedisplay | Setting | Choose to hide who has the curse active. Default: OFF |  |  |
+| showstrikes | Effect | Shows the number of time you have broken the curse. The number can also be modified by a mistress |  |  |
+| showblacklist | Effect | Shows the accounts you have blacklisted for the curse |  |  |
+| listsentences | Effect | Gives the list of sentences you have at your disposal |  |  |
+| blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  |
+| quickban | Effect | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  |
+| savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  |
+| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you. Default: OFF |  | X |
+| talk [Target ID] [Sentence ID] | Setting | When your speech is restrained, allows to use one of the preset sentences |  |  |
 
-### Information
 
-### Configurations
-- restraintvanish //Note: will make the curse remove restraints when item curses are disabled
-- hidedisplay //Note: remove the display icons showing who wears the curse
-- wardrobev2 //Note: this enables the enhanced appearance menu
-- isclassic //Note: The curse will send messages containing transgressions along with the punishment
-- issilent //Note: all curse messages will be silent and only shown to the wearer
-- forwardall //Note: all whispers *sent by the curse* will be displayed to you.
-- blacklist [a member number] //Note: this blacklist is strictly for the curse and is different than the in-club one
-- mistress [a member number]
-- owner [a member number] //Note: your official owner in the club is an owner by default on load
-- commandchar [! / & / $ / #]
-- identifier [new identifier]
-- savecolors //Note: this save your current colors to have the curse reapply them
-- **Intense mode**: capture //Note: enables the feature where others can capture you with the capture function
-### Speech 
-- talk [target id] [sentence id] //Note: use this command to talk in restrained speech mode with the allowed targets and sentences.
+# Fun functions
+| Function | Type | Effect | Version | Intense |
+| draw [Number of cards] [Player] | Effect | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
+| shuffle | Setting | Shuffle the deck of cards |  |  |
+
+|  | Setting |  |  |  |
+
 ### Other
-- draw [nb of cards] [players] //Note: cards will be drawn in turns, not all at once for each player
-- shuffle
 - **Intense mode**: nickname [MemberNumber] [Name] //Note: owners have priority over other nicknames
 - **Intense mode**: deletenickname [MemberNumber]
 
