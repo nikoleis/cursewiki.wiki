@@ -5,7 +5,18 @@
 
 **Note: for more on cursed item, check the wiki page on this topic**
 
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| Function name | Type of effect | Description of the effect | Exists since this version | Only work if intense mode is active |
+The different types are
+
+Effect: This function has a direct effect only
+Setting: Those are usually ON / OFF or option based and serves to customize your curse
+Rule: Similar to settings, but are accompanied with punishments if broken
+
 ## WEARER ONLY FUNCTIONS
+
+### Basic use and setting functions
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
@@ -25,14 +36,19 @@
 | forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  |
 | restraintvanish | Setting | Removes restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  |
 | hidedisplay | Setting | Choose to hide who has the curse active. Default: OFF |  |  |
+| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you. Default: OFF |  | X |
+
+### Information and advanced settings
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
 | showstrikes | Effect | Shows the number of time you have broken the curse. The number can also be modified by a mistress |  |  |
 | showblacklist | Effect | Shows the accounts you have blacklisted for the curse |  |  |
 | listsentences | Effect | Gives the list of sentences you have at your disposal |  |  |
 | blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  |
 | quickban | Effect | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  |
 | savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  |
-| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you. Default: OFF |  | X |
-| talk [Target ID] [Sentence ID] | Setting | When your speech is restrained, allows to use one of the preset sentences |  |  |
+| talk [Target ID] [Sentence ID] | Effect | When your speech is restrained, allows to use one of the preset sentences |  |  |
 
 
 ### Fun functions
