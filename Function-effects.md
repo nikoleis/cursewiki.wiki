@@ -58,7 +58,7 @@ While not linked to the curse directly, those functions are available to those w
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
 | draw [Number of cards] [Player] | Effect | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
-| shuffle | Setting | Shuffle the deck of cards |  |  |
+| shuffle | Effect | Shuffle the deck of cards |  |  |
 
 |  | Setting |  |  |  |
 
