@@ -37,6 +37,7 @@
 
 # Fun functions
 | Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
 | draw [Number of cards] [Player] | Effect | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
 | shuffle | Setting | Shuffle the deck of cards |  |  |
 
