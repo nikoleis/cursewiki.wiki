@@ -120,19 +120,25 @@ Only owners can use those functions. This includes the club owner,
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
-| note | Setting | Attaches a note on the curse wearer, which you can read using readnote (see Public functions) |  |  |
-| onickname [ID] [Name] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. This one has priority over public or mistress given nicknames. You can omit the ID number to change your own nickname |  | X |
-| asylum [Hours] | Setting | Adds or removes a number of hours  |  |  |
+| note | Action | Attaches a note on the curse wearer, which you can read using readnote (see Public functions) |  |  |
+| onickname [ID] [Name] | Action | Gives a nickname to the given member that the curse bearer will see instead of the name. This one has priority over public or mistress given nicknames. You can omit the ID number to change your own nickname |  | X |
+| asylum [Hours] | Rule | Adds or removes a number of hours to the time to spend at the asylum |  |  |
+| sendasylum | Action | Sends the wearer to the asylum |  |  |
+| owner [ID] | Setting | Sets the given person as an owner |  |  |
+| otitle [ID] [Title] | Setting | Sets the title that the curse bearer must use when asked to show respect to the given person. Ignoring the ID makes it change your title |  |  |
+| clearpunishments | Setting | Clears the current list of punishments displayed when using the transgressions command |  |  |
+| retype | Setting | The wearer will no longer need to retype the whole message when it contains a transgression |  |  |
+| resetorgasmcount | Action |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
 |  | Setting |  |  |  |
 |  | Setting |  |  |  |
 
-- asylum [nb of hours] //Note: can be decimal or negative
-- **NEW** sendasylum //Note: if the patient has time left on her timer, you can send her to the asylum entrance this way
-- owner [a member number]
-- otitle [Number] [Title]
-### Configurations
-- **NEW** clearpunishments //Note: clears the current list of punishments displayed when doing `#name transgressions`
-- **NEW** retype //Note: the wearer will no longer need to retype the whole message when it contains a transgression
+
+
 - resetorgasmcount
 - reminderinterval [seconds] //Note: there is a minimum of 1 minute between them
 - clearallreminders
