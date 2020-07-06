@@ -71,32 +71,25 @@ Those functions are open to everyone to use on a cursed individual
 | --- | --- | --- | --- | --- |
 | help | Action | Gives a link to this wiki page to have the list of functions |  |  |
 | orgasmcount | Action | Indicates how many orgasms the curse wearer had, useful to ensure that she didn't play behind your back |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
+| respect | Setting | Forces the curse wearer to show respect, by disallowing speaking the person's name without saying "Miss" or "Mistress" before and by enforcing the need to kneel |  |  |
+| punish | Action | Punishes the curse wearer, making her cry and adding a strike  |  |  |
+| reward | Action | For good curse wearers, this removes a strike |  |  |
+| edge | Action | Edges the target, putting a nice ahegao face on her. Doesn't interact with the pleasure bar |  |  |
+| asylumtimeleft | Action | Allows to know how long the curse wearer has left in the Asylum, given in hours |  |  |
+| readnote | Action | Allows one to read notes attached to the character |  |  |
+| sendnote | Action | Puts a note on the curse bearer, that can be read by owners |  |  |
+| nickname [Name] | Setting | Same as the user only function, allows to change your apparent name to the curse wearer. If using doll talk, it could be useful to set yourself a nickname 6 letters long or shorter |  | X |
+| respectnickname | Rule | Forces the curse wearer to call you with your nickname, not your character name |  | X |
+| blocknickname | Setting | Removes your nickname, and prevent it from being changed |  | X |
+| allownickname | Setting | Restores the ability to have your nickname changed |  | X |
+| capture | Action | If the target can be captured, captures her. It prevents her to leave a room for 5 minutes, and if you get inside another room, allows you to beep the victim to call her where you are, assuming she can |  | X |
 |  | Setting |  |  |  |
 |  | Setting |  |  |  |
 
-- respect
-- punish //Note: adds strikes
-- **NEW** reward //Note: removes strikes
-- edge
-- asylumtimeleft
-- help
-- readnote
-- sendnote //Note: attaches a note to the wearer so the owners can read them
-- **Intense mode**: nickname [Name] //Note: anyone can change their name back if they dislike what was given to them
-- **Intense mode**: blocknickname //Note: when you delete your own nickname, it blocks anyone from changing it again unless you allow it with the function down under
-- **Intense mode**: allownickname
-- **Intense mode**: respectnickname
-- **Intense mode**: capture //Note: captures the wearer if capture mode is on
 
-## MISTRESS (AND HIGHER PERMISSION LEVELS)
+## MISTRESS
+
+
 ### Basic
 - kneel
 - savecolors //Note: this save your current colors to have the curse reapply them
