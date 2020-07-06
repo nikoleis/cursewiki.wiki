@@ -83,36 +83,44 @@ Those functions are open to everyone to use on a cursed individual
 | blocknickname | Setting | Removes your nickname, and prevent it from being changed |  | X |
 | allownickname | Setting | Restores the ability to have your nickname changed |  | X |
 | capture | Action | If the target can be captured, captures her. It prevents her to leave a room for 5 minutes, and if you get inside another room, allows you to beep the victim to call her where you are, assuming she can |  | X |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-
 
 ## MISTRESS
 
+These functions are limited to people set as Mistress. Note that an Owner is also a Mistress by definition
 
-### Basic
-- kneel
-- savecolors //Note: this save your current colors to have the curse reapply them
-- showstrikes
-- changestrikes [+/- nb strikes]
-- cursereport
-- mistress [a member number]
-- enforce [a member number]
-- public //Note: disables the public from using public functions
-- deactivateonpresence [on/off] //Note: lifts all restrictions to allow for normal play while your mistress is there
-- mtitle [number(optional)] [title to add/remove] //Note: adds a custom title for the given number in the list
-- mtitle [respectnickname] //Note: toggle enforced for the nickname
-- **Intense mode**: mnickname [MemberNumber] [Name] //Note: owners have priority over other nicknames
-### Speech
-- speech //Note: enables the word bans in place
-- banword [the word itself] //Note: Don't forget to enable them first! (See command above)
-- banbegging [on/off]
-- banfirstperson [on/off]
-- contractions //Note: disabled the use of contractions like I'll, she'll won't.
-- dolltalk 
-### Curses
-- curseitem [group] //Note: curse any item of a given group (see the wiki page on the topic for the list of groups)
-- **NEW** curseitem [group] [nb of hours] //Note: Curses a group for a given time (1 minute to 7 days)
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| showstrikes | Action | Shows how many strikes the slave has accumulated. Resets every week |  |  |
+| changestrikes [Number] | Action | Allows more control on adding or removing strikes than 'punish' and 'reward'. Number can be negative |  |  |
+| cursereport | Action | Gives a report on what options and rules are being active on the target |  |  |
+| savecolor | Setting | Same as the self usage function, saves colors to apply to cursed bindings |  |  |
+| mistress [ID] | Setting | Defines the person with said ID as another mistress |  |  |
+| enforce [ID] | Setting | Allows to disable or re-enable rule enforcement regarding this mistress in particular. Default: ON |  |  |
+| public | Setting | Toggle access to Public level function to non-mistress. Default: ON |  |  |
+| deactivateonpresence [on/off] | Setting | Removes all restriction in presence of a mistress. Note that it deactivate everything, even commands from owners |  |  |
+| mtitle [ID] [Title] | Setting | Gives a title (such as mistress) to use when one of the rules expect one. If no ID is given, this applies to yourself |  |  |
+| mtitle [respectnickname] | Rule | ? |  |  |
+| mnickname [ID] [Nickname] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. Note that an owner given nickname takes precedence. You can omit the ID number to change your own nickname |  | X |
+| speech | Setting | Toggle for activating the wordban. Default: ON |  |  |
+| banword [word] | Rule | Bans the word in question from being used |  |  |
+| banbegging [on/off] | Rule | Shortcut to ban words such as "Please" |  |  |
+| banfirstperson [on/off] | Rule | Shortcut to ban words such as "I" or "Me" |  |  |
+| contractions | Rule | Ban the use of contractions, for example, I'll, I won't ... warning, it blocks all words containing ' so you cannot summon Chtulhu under that rule. Works regardless of language spoken |  |  |
+| dolltalk | Rule | Limits the curse wearer to 5 words per sentence, none able to be more than 6 letters long. Remember this when you give forced sentences to say as you might prevent the person from speaking entirely! Similarly, if you request a given title or nickname, try to make it fit those 6 letters so they can be used (and enforced). The talk function ignores this rule |  |  |
+| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  |
+| naked | Rule | Removes all clothes on the target |  |  |
+| clothed | Rule | Removes the rule about being naked |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+
 - naked
 - **NEW** clothed //Note: toggles off all clothing curses to reverse the naked command
 - vibes
