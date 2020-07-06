@@ -8,10 +8,11 @@
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
 | Function name | Type of effect | Description of the effect | Exists since this version | Only work if intense mode is active |
-The different types are
 
-Effect: This function has a direct effect only
-Setting: Those are usually ON / OFF or option based and serves to customize your curse
+The different types of functions are:
+
+Action: This function has a direct effect only and each use has no direct impact on the curse
+Setting: Those are usually ON / OFF or option based and serves to customize your curse, without applying an effect
 Rule: Similar to settings, but are accompanied with punishments if broken
 
 ## WEARER ONLY FUNCTIONS
@@ -20,54 +21,67 @@ Rule: Similar to settings, but are accompanied with punishments if broken
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
-| help | Effect | Gives general information on the curse |  |  |
-| tip | Effect | Allows to see one of the curse tip you have not seen |  |  |
-| tip reset | Effect | Resets the list of seen tips |  |  |
+| help | Action | Gives general information on the curse |  |  |
+| tip | Action | Allows to see one of the curse tip you have not seen |  |  |
+| tip reset | Action | Resets the list of seen tips |  |  |
 | mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  |
 | owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  |
 | commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  |
-| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room. Default: the character's name |  |  |
-| nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function! |  | X |
+| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  |
+| nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function and only change the apparent name |  | X |
 | deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X |
-| wardrobev2 | Setting | Gives access to the enhanced appearance bonus. Default: OFF |  |  |
-| eatcommands | Setting | Toggle if it shows valid commands in the wearer's chatlog. Default: OFF |  |  |
-| isclassic | Setting | Toggle if a disallowed message is still sent, instead of blocked. Default: OFF |  |  |
+| wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  |
+| eatcommands | Setting | Toggle to hide valid commands sent to manipulate your curse. Default: OFF |  |  |
+| isclassic | Setting | Toggle if a disallowed message according to the rules is still sent, instead of blocked. Default: OFF |  |  |
 | issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  |
 | forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  |
-| restraintvanish | Setting | Removes restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  |
-| hidedisplay | Setting | Choose to hide who has the curse active. Default: OFF |  |  |
-| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you. Default: OFF |  | X |
+| restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  |
+| hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  |
+| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X |
 
 ### Information and advanced settings
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
-| showstrikes | Effect | Shows the number of time you have broken the curse. The number can also be modified by a mistress |  |  |
-| showblacklist | Effect | Shows the accounts you have blacklisted for the curse |  |  |
-| listsentences | Effect | Gives the list of sentences you have at your disposal |  |  |
+| showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  |
 | blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  |
-| quickban | Effect | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  |
+| showblacklist | Action | Shows the accounts you have blacklisted for the curse |  |  |
+| quickban | Action | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  |
+| listsentences | Action | Gives the list of sentences you have at your disposal |  |  |
+| talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  |
 | savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  |
-| talk [Target ID] [Sentence ID] | Effect | When your speech is restrained, allows to use one of the preset sentences |  |  |
 
 
 ### Fun functions
 
-While not linked to the curse directly, those functions are available to those with it active
+While not linked to the effect of the curse directly, those functions are available to those with it active
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
-| draw [Number of cards] [Player] | Effect | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
-| shuffle | Effect | Shuffle the deck of cards |  |  |
+| draw [Number of cards] [Player] | Action | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
+| shuffle | Action | Shuffle the deck of cards |  |  |
 
 |  | Setting |  |  |  |
 
-### Other
-- **Intense mode**: nickname [MemberNumber] [Name] //Note: owners have priority over other nicknames
-- **Intense mode**: deletenickname [MemberNumber]
+## PUBLIC
 
-## PUBLIC (AND HIGHER PERMISSION LEVELS)
-- **NEW**  orgasmcount
+Those functions are open to everyone to use on a cursed individual
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| help | Action | Gives a link to this wiki page to have the list of functions |  |  |
+| orgasmcount | Action | Indicates how many orgasms the curse wearer had, useful to ensure that she didn't play behind your back |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+
 - respect
 - punish //Note: adds strikes
 - **NEW** reward //Note: removes strikes
