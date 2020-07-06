@@ -51,7 +51,6 @@ Rule: Similar to settings, but are accompanied with punishments if broken
 | talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  |
 | savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  |
 
-
 ### Fun functions
 
 While not linked to the effect of the curse directly, those functions are available to those with it active
@@ -60,8 +59,6 @@ While not linked to the effect of the curse directly, those functions are availa
 | --- | --- | --- | --- | --- |
 | draw [Number of cards] [Player] | Action | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
 | shuffle | Action | Shuffle the deck of cards |  |  |
-
-|  | Setting |  |  |  |
 
 ## PUBLIC
 
@@ -110,47 +107,33 @@ These functions are limited to people set as Mistress. Note that an Owner is als
 | curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  |
 | naked | Rule | Removes all clothes on the target |  |  |
 | clothed | Rule | Removes the rule about being naked |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
+| vibes | Rule | Sets all vibes to the speed set by vibratorintensity (see below) |  |  |
+| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators |  |  |
+| permakneel | Rule | Keeps the curse wearer on his knees |  |  |
+| savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once |  |  |
+| loadpreset [Name] | Rule | Loads all the items from the given curse preset |  |  |
+| loadpresetcurses [Name] | Rule | Only loads the cursed groups without changing the current items |  |  |
+
+## OWNER FUNCTIONS
+
+Only owners can use those functions. This includes the club owner, 
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| note | Setting | Attaches a note on the curse wearer, which you can read using readnote (see Public functions) |  |  |
+| onickname [ID] [Name] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. This one has priority over public or mistress given nicknames. You can omit the ID number to change your own nickname |  | X |
+| asylum [Hours] | Setting | Adds or removes a number of hours  |  |  |
 |  | Setting |  |  |  |
 |  | Setting |  |  |  |
 
-- naked
-- **NEW** clothed //Note: toggles off all clothing curses to reverse the naked command
-- vibes
-- collar
-- mute
-- mittens
-- gag 
-- blindfold 
-- hood
-- earplugs
-- dildogag
-- panties 
-- screws 
-- paws
-- doublegag
-### Configurations
-- **NEW** loadpresetcurses [name] //Note: toggles on the cursed *groups* from the preset to the currently worn items
-- **NEW** loadpreset [name] //Note: toggles on the cursed **items** from the preset
-- **NEW** savepreset [name] //Note: saves the current item curses as a preset
-## OWNER FUNCTIONS
-### Basic
-- note //Note: this attaches a note anyone can read to the wearer
-- **Intense mode**: onickname [MemberNumber] [Name] //Note: owners have priority over other nicknames
 - asylum [nb of hours] //Note: can be decimal or negative
 - **NEW** sendasylum //Note: if the patient has time left on her timer, you can send her to the asylum entrance this way
 - owner [a member number]
 - otitle [Number] [Title]
 ### Configurations
-- **New** resetorgasmcount
-- **Intense mode**: sensdep //Note: locks the wearer's settings to disable examine + total sensdep
+- **NEW** clearpunishments //Note: clears the current list of punishments displayed when doing `#name transgressions`
+- **NEW** retype //Note: the wearer will no longer need to retype the whole message when it contains a transgression
+- resetorgasmcount
 - reminderinterval [seconds] //Note: there is a minimum of 1 minute between them
 - clearallreminders
 - guestnotes //Note: enable the ability for others to attach notes to the wearer
@@ -160,41 +143,44 @@ These functions are limited to people set as Mistress. Note that an Owner is als
 - restrainplay //Note: this prevents the wearer from changing their mistresses/owners
 - disablepunishments //Note: disables the curse-given punishments
 - onlyonpresence //Note: disables the curse when your owner is not present
-- **Intense mode**: maid //Note: Removes main hall maid release option
+- **Intense mode**: sensdep //Note: locks the wearer's settings to disable examine + total sensdep
+- **Intense mode**: norescue //Note: Removes main hall maid release option and several other release points
 - **Intense mode**: leash //Note: turns on "leashing" so any owner can triple beep the user to force-pull then into a room
-- **New Intense mode:** preventdc //Note: prevents the wearer from being able to reload to the main hall when tied inside a room (if the room exists after reloading)
-- **New Intense mode:** meterlocked //Note: locks the arousal meter to automatic mode
-- **New Intense mode:** meteroff //Note: locks the arousal meter to off mode (with or without activity)
-- **New Intense mode:** blockooc //Note: prevents the wearer from using OOC in normal chat messages (allows whispers and emotes)
+- **Intense mode:** preventdc //Note: prevents the wearer from being able to reload to the main hall when tied inside a room (if the room exists after reloading)
+- **Intense mode:** meterlocked //Note: locks the arousal meter to automatic mode
+- **Intense mode:** meteroff //Note: locks the arousal meter to off mode (with or without activity)
+- **NEW Intense mode:** blockooc //Note: prevents the wearer from using OOC in normal chat messages (allows whispers and emotes)
+- **NEW Intense mode:** secretorgasm //Note: prevents the wearer from seeing their arousal meter
+- **NEW Intense mode:** safeword //Note: disables the chatroom safeword feature
+- **NEW Intense mode:** disableblocking //Note: enables all commands from the wearer. (Ignores command blacklist and enables all opt-ins)
 ### Speech
 - enforceentrymessage //Note:  Requires the wearer to be able to speak normally. Be mindful of banned words.
 - clearwords
 - entrymessage [sentence] //Note: all text after the word entrymessage will be taken
-- **INTENSE V:** -restrainedspeech //Note: toggles restrained speech mode
-- **INTENSE V:** -self //Note: changes the way %self% tags are replaced by a given text (default is "I") (restrained speech)
-- **INTENSE V:** -target [id] [target] //Note: adds a target with the given id (restrained speech)
-- **INTENSE V:** -sentence [id] [sentence] //Note: adds a sentence with the given id (restrained speech)
-- **INTENSE V:** -listsentences //Note: shows the sentence and target ids of the wearer (restrained speech)
+- **Intense mode**: -restrainedspeech //Note: toggles restrained speech mode
+- **Intense mode**: -self //Note: changes the way %self% tags are replaced by a given text (default is "I") (restrained speech)
+- **Intense mode**: -target [id] [target] //Note: adds a target with the given id (restrained speech)
+- **Intense mode**: -sentence [id] [sentence] //Note: adds a sentence with the given id (restrained speech)
+- **Intense mode**: -listsentences //Note: shows the sentence and target ids of the wearer (restrained speech)
 - **Intense mode**: forcedsay [sentence] //Note: all text after the word forcedsay will be taken. Requires the wearer to be able to speak.
 - **Intense mode**: say [sentence] //Note: all text after the word say will be taken. Requires the wearer to be able to speak.
 - **Intense mode**: fullmute //Note: blocks the wearer from sending normal chat messages
 - **Intense mode**: enablesound
 - **Intense mode**: sound ["oink", "meow", etc.] //Note: each letter specified will require it to be in order in the sentence, any other letter won't be accepted. (It accepts .',!?-) 
 ### Curses
-- **New** forbidorgasm //Note: punishes the wearer for having an orgasm with the meter
-- **New** blockorgasm //Note: prevents the meter from ever triggering an orgasm
+- forbidorgasm //Note: punishes the wearer for having an orgasm with the meter
+- blockorgasm //Note: prevents the meter from ever triggering an orgasm
 - clearcurses //Note: clears all curses
-- belt
 - reminders //Note: enables/disables current set of reminders
 - togglereminder [reminder] //Note: adds or removes a reminder from the list
 ### Built-in club rules
 **IMPORTANT, THESE NEED TO BE ENABLED BY THE CLUB OWNER, AND ARE NOT DISABLED IF THE CURSE IS TURNED OFF
-- **New** forcedlabor
-- **New** remoteself
-- **New** remoteblock
-- **New** unlockself
-- **New** keyblock
-- **New** blockchange
+- forcedlabor
+- remoteself
+- remoteblock
+- unlockself
+- keyblock
+- blockchange
 ## OWNERS/WEARER FUNCTIONS
 ### Information
 - speechreport
@@ -204,10 +190,13 @@ These functions are limited to people set as Mistress. Note that an Owner is als
 - shownicknames
 - configreport
 - **NEW** listpresets
+### Configurations
+- isclassic //Note: The curse will send messages containing transgressions along with the punishment
+- **NEW** fullblindfold //Note: Turns all blindfolds into fully blinding blindfolds
 ## CLUB OWNER FUNCTIONS
 ### Configurations
 - ctitle [Number] [Title]
-- **New** looseowner //Note: Enables access to built-in club rules for curse owners
+- looseowner //Note: Enables access to built-in club rules for curse owners
 - Intense mode: locknewsub //Note: prevents the wearer from collaring new subs
 - **Intense mode**: lockowner  //Note: disables the ability to break a trial/collar
 - **Intense mode**: locknewlover  //Note: disables the ability to have new lovers
