@@ -128,41 +128,36 @@ Only owners can use those functions. This includes the club owner,
 | otitle [ID] [Title] | Setting | Sets the title that the curse bearer must use when asked to show respect to the given person. Ignoring the ID makes it change your title |  |  |
 | clearpunishments | Setting | Clears the current list of punishments displayed when using the transgressions command |  |  |
 | retype | Setting | The wearer will no longer need to retype the whole message when it contains a transgression |  |  |
-| resetorgasmcount | Action |  |  |  |
+| resetorgasmcount | Action | Resets the amount of registered orgasms logged on the curse wearer |  |  |
+| reminderinterval [Seconds] | Setting | Sets the time between two reminders to be displayed |  |  |
+| clearallreminders | Action | Removes all reminders created thus far |  |  |
 |  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
+| guestnotes | Setting | Toggle to allow or not everyone to attach a note to the victim |  |  |
+| readnotes | Action | Reads all the notes attached so far to the character |  |  |
+| fullpublic | Setting | Sets the victim to be fully public. This means everyone can use Mistress tier functions on the curse bearer |  |  |
+| afk | Rule | Punishes the victim whenever she is set AFK. Requires the option to set the AFK icon to be toggled on |  |  |
+| restrainplay | Setting | Blocks the use of the 'mistress' and 'owner' function for the wearer |  |  |
+| disablepunishments | Setting | Makes it so the curse only warn you, without adding restraints from time to time for disobeying. Useful to not get your own restraints overridden, or to test things |  |  |
+| onlyonpresence | Setting | Makes it so the rules are only active when an owner is in the same room as you |  |  |
+| sensdep | Setting | Overrides the sensory deprivation settings in the menu and forces those to maximum effect |  | X |
+| norescue | Setting | Blocks access to the maid service and other methods of getting free |  | X |
+| leash | Setting | Toggle to allow for leashing. A leashed curse bearer can be called by an owner by beeping her three time, moving her from another room. Note that the leashed character need to be able to join the room |  | X |
+| preventdc | Setting | When disconnecting, if the room the character was is still existing and can be joined, the character will be pulled back in it immediately, preventing fleeing altogether |  | X |
+| meterlocked | Setting | Sets the arousal meter to automatic, preventing manual control |  | X |
+| meteroff | Setting | Removes the arousal meter entirely |  | X |
+| secretorgasm | Setting | Hides the arousal meter from the cursed person, without deactivating it |  | X |
+| blockooc | Rule | Stops the use of OOC communication with parenthesis. Doesn't block whispers however |  | X |
+| safeword | Setting | Removes access to the Safeword feature present in rooms |  | X |
+| disableblocking | Setting | Makes all commands available, every commands requiring to opt-in (such as leash) are active. Use with care |  | X |
+| enforceentrymessage | Rule | Toggle if the cursed person need to speak a sentence upon entering a room |  |  |
+| entrymessage | Setting | Gives the sentence that must be spoken upon entering a room with the rule above. Note that the sentence should respect the rules on speech given to be able to be said, and it could be problematic if there are several owners present |  |  |
+| clearwords | Setting | Removes all banned words from the list |  |  |
 |  | Setting |  |  |  |
 |  | Setting |  |  |  |
 
 
-
-- resetorgasmcount
-- reminderinterval [seconds] //Note: there is a minimum of 1 minute between them
-- clearallreminders
-- guestnotes //Note: enable the ability for others to attach notes to the wearer
-- readnotes //Note: displays all the notes people attached to the wearer
-- fullpublic //Note: turns mistress functions into public functions
-- afk //Note: punishes the wearer for being afk if the afk timer is activated
-- restrainplay //Note: this prevents the wearer from changing their mistresses/owners
-- disablepunishments //Note: disables the curse-given punishments
-- onlyonpresence //Note: disables the curse when your owner is not present
-- **Intense mode**: sensdep //Note: locks the wearer's settings to disable examine + total sensdep
-- **Intense mode**: norescue //Note: Removes main hall maid release option and several other release points
-- **Intense mode**: leash //Note: turns on "leashing" so any owner can triple beep the user to force-pull then into a room
-- **Intense mode:** preventdc //Note: prevents the wearer from being able to reload to the main hall when tied inside a room (if the room exists after reloading)
-- **Intense mode:** meterlocked //Note: locks the arousal meter to automatic mode
-- **Intense mode:** meteroff //Note: locks the arousal meter to off mode (with or without activity)
-- **NEW Intense mode:** blockooc //Note: prevents the wearer from using OOC in normal chat messages (allows whispers and emotes)
-- **NEW Intense mode:** secretorgasm //Note: prevents the wearer from seeing their arousal meter
-- **NEW Intense mode:** safeword //Note: disables the chatroom safeword feature
-- **NEW Intense mode:** disableblocking //Note: enables all commands from the wearer. (Ignores command blacklist and enables all opt-ins)
 ### Speech
-- enforceentrymessage //Note:  Requires the wearer to be able to speak normally. Be mindful of banned words.
-- clearwords
-- entrymessage [sentence] //Note: all text after the word entrymessage will be taken
+
 - **Intense mode**: -restrainedspeech //Note: toggles restrained speech mode
 - **Intense mode**: -self //Note: changes the way %self% tags are replaced by a given text (default is "I") (restrained speech)
 - **Intense mode**: -target [id] [target] //Note: adds a target with the given id (restrained speech)
