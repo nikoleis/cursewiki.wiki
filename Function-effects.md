@@ -186,8 +186,7 @@ Only owners can use those functions. This includes the club owner,
 ### Built-in club rules
 **IMPORTANT, THESE NEED TO BE ENABLED BY THE CLUB OWNER, AND ARE NOT DISABLED IF THE CURSE IS TURNED OFF
 
-This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu
-
+This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu, and exists only for the looseowner option
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
@@ -196,25 +195,32 @@ This is because it isn't the curse saving this, but the character, being functio
 | remoteblock | Setting | Prevents the use of remote on any vibrators |  |  |
 | unlockself | Setting | Blocks the use of keys on your own bindings |  |  |
 | keyblock | Setting | Removes the use of keys entirely |  |  |
-| blockchange | Setting |  |  |  |
+| blockchange | Setting | Removes access to the wardrobe entirely |  |  |
 
 
 ## OWNERS/WEARER FUNCTIONS
-### Information
-- speechreport
-- showmistresses
-- showowners
-- showenforced
-- shownicknames
-- configreport
-- **NEW** listpresets
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| speechreport | Action | Gives the list of effects altering and controlling speech |  |  |
+| showmistresses | Action | Shows the list of mistress according to the curse |  |  |
+| showowners | Action | Shows the list of owners according to the curse |  |  |
+| showenforced | Action | Offers a list of all enforced rules on the character |  |  |
+| shownicknames | Action | Gives the list of nicknames and who they are associated with |  |  |
+| configreport | Action | Gives information on several configuration options |  |  |
+| listpresets | Action | Shows all presets created for the curse |  |  |
+|  | Setting |  |  |  |
+| fullblindfold | Setting | Makes it so all blindfolds have total effect |  |  |
+
 ### Configurations
 - isclassic //Note: The curse will send messages containing transgressions along with the punishment
-- **NEW** fullblindfold //Note: Turns all blindfolds into fully blinding blindfolds
+
 ## CLUB OWNER FUNCTIONS
-### Configurations
-- ctitle [Number] [Title]
-- looseowner //Note: Enables access to built-in club rules for curse owners
-- Intense mode: locknewsub //Note: prevents the wearer from collaring new subs
-- **Intense mode**: lockowner  //Note: disables the ability to break a trial/collar
-- **Intense mode**: locknewlover  //Note: disables the ability to have new lovers
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| ctitle [Title] | Setting | Gives a title to respect for the curse bearer. It takes precedence over other similar functions |  |  |
+| looseowner | Setting | Gives access to club owner specific function part of the Club, to all curse owners |  |  |
+| locknewsub | Setting | Prevents the curse bearer from collaring subs altogether |  | X |
+| lockowner | Setting | Removes the ability to remove your collar, be it trial or normal |  | X |
+| locknewlover | Setting | Prevents the curse bearer to have new lovers |  | X |
