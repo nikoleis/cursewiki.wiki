@@ -188,12 +188,15 @@ Only owners can use those functions. This includes the club owner,
 
 This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu
 
-- forcedlabor
-- remoteself
-- remoteblock
-- unlockself
-- keyblock
-- blockchange
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| forcedlabor | Action | Send the target to work as a maid, to serve drinks in rooms |  |  |
+| remoteself | Setting | Prevents the use of remote on your own vibrators |  |  |
+| remoteblock | Setting | Prevents the use of remote on any vibrators |  |  |
+| unlockself | Setting | Blocks the use of keys on your own bindings |  |  |
+| keyblock | Setting | Removes the use of keys entirely |  |  |
+| blockchange | Setting |  |  |  |
 
 
 ## OWNERS/WEARER FUNCTIONS
