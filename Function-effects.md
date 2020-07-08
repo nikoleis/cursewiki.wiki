@@ -129,9 +129,10 @@ Only owners can use those functions. This includes the club owner,
 | clearpunishments | Setting | Clears the current list of punishments displayed when using the transgressions command |  |  |
 | retype | Setting | The wearer will no longer need to retype the whole message when it contains a transgression |  |  |
 | resetorgasmcount | Action | Resets the amount of registered orgasms logged on the curse wearer |  |  |
+| reminders| Setting | Set if reminders are active or not |  |  |
 | reminderinterval [Seconds] | Setting | Sets the time between two reminders to be displayed |  |  |
 | clearallreminders | Action | Removes all reminders created thus far |  |  |
-|  | Setting |  |  |  |
+| togglereminder [Reminder] | Setting | Sets a reminder to be given at the specified interval above |  |  |
 | guestnotes | Setting | Toggle to allow or not everyone to attach a note to the victim |  |  |
 | readnotes | Action | Reads all the notes attached so far to the character |  |  |
 | fullpublic | Setting | Sets the victim to be fully public. This means everyone can use Mistress tier functions on the curse bearer |  |  |
@@ -152,36 +153,49 @@ Only owners can use those functions. This includes the club owner,
 | enforceentrymessage | Rule | Toggle if the cursed person need to speak a sentence upon entering a room |  |  |
 | entrymessage | Setting | Gives the sentence that must be spoken upon entering a room with the rule above. Note that the sentence should respect the rules on speech given to be able to be said, and it could be problematic if there are several owners present |  |  |
 | clearwords | Setting | Removes all banned words from the list |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-
 
 ### Speech
 
-- **Intense mode**: -restrainedspeech //Note: toggles restrained speech mode
-- **Intense mode**: -self //Note: changes the way %self% tags are replaced by a given text (default is "I") (restrained speech)
-- **Intense mode**: -target [id] [target] //Note: adds a target with the given id (restrained speech)
-- **Intense mode**: -sentence [id] [sentence] //Note: adds a sentence with the given id (restrained speech)
-- **Intense mode**: -listsentences //Note: shows the sentence and target ids of the wearer (restrained speech)
-- **Intense mode**: forcedsay [sentence] //Note: all text after the word forcedsay will be taken. Requires the wearer to be able to speak.
-- **Intense mode**: say [sentence] //Note: all text after the word say will be taken. Requires the wearer to be able to speak.
-- **Intense mode**: fullmute //Note: blocks the wearer from sending normal chat messages
-- **Intense mode**: enablesound
-- **Intense mode**: sound ["oink", "meow", etc.] //Note: each letter specified will require it to be in order in the sentence, any other letter won't be accepted. (It accepts .',!?-) 
-### Curses
-- forbidorgasm //Note: punishes the wearer for having an orgasm with the meter
-- blockorgasm //Note: prevents the meter from ever triggering an orgasm
-- clearcurses //Note: clears all curses
-- reminders //Note: enables/disables current set of reminders
-- togglereminder [reminder] //Note: adds or removes a reminder from the list
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| restrainedspeech | Rule | Defines if speech restraining rules are active. Default: ON |  | X |
+| self [Name] | Setting | Sentences can have a %self% tag that serves as a placeholder on how you self designate yourself. Default: "I" |  | X |
+| target [Target ID] [Target] | Setting | Defines a new target for the 'talk' command. Target ID is the tag you use and Target, the word used. Having the Target empty allows to delete a given ID |  | X |
+| sentence [Sentence ID] [Sentence] | Setting | Defines a new sentence for the 'talk' command. Sentence ID is the tag you use and Sentence, the sentence used. Having the sentence empty allows to delete a given ID |  | X |
+| listsentences | Action | Lists the sentences at the target's disposal, same as the self use function |  | X |
+| forcedsay [Sentence] | Setting | Makes the target speak and say what is told. While you need to be able to speak, it does circumvent rules like dolltalk |  | X |
+| say [Sentence] | Rule | Asks the target to say a specific sentence, filling the text box for her. She is however free to disobey, or try to. This allows to ignore rules like dolltalk for this sentence in particular |  | X |
+| fullmute | Setting | Prevents the curse bearer to send normal messages altogether. Note that this is not a rule, as there are no punishments for trying |  | X |
+| enablesound | Rule | Variation on the sentence above, limits to a list of sounds |  | X |
+| sound [Sound] | Setting | Defines an allowed sound. Allows some punctuation such as .',!?- as variation for the curse bearer. A sound only requires letters to be in the same order, so 'bark' would also allow 'baaaaaark' or 'bark?' but not 'brak'  |  | X |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+
+
+| Function | Type | Effect | Version | Intense |
+| --- | --- | --- | --- | --- |
+| forbidorgasm | Rule | Punishes the curse wearer whenever she has an orgasm, when using the arousal meter |  |  |
+| blockorgasm | Setting | Entirely prevents having an orgasm from the arousal meter |  |  |
+|  | Setting |  |  |  |
+| clearcurses | Action | Removes all curses on the bearer, allowing to start from a clean slate |  |  |
+|  | Setting |  |  |  |
+|  | Setting |  |  |  |
+
+
 ### Built-in club rules
 **IMPORTANT, THESE NEED TO BE ENABLED BY THE CLUB OWNER, AND ARE NOT DISABLED IF THE CURSE IS TURNED OFF
+
+This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu
+
 - forcedlabor
 - remoteself
 - remoteblock
 - unlockself
 - keyblock
 - blockchange
+
+
 ## OWNERS/WEARER FUNCTIONS
 ### Information
 - speechreport
