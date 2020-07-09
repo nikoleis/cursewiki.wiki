@@ -5,15 +5,20 @@
 
 **Note: for more on cursed item, check the wiki page on this topic**
 
-| Function | Type | Effect | Version | Intense |
+| Function | Type | Effect | Status | Intense |
 | --- | --- | --- | --- | --- |
-| Function name | Type of effect | Description of the effect | Exists since this version | Only work if intense mode is active |
+| Function name | Type of effect | Description of the effect | Status of the function | Only work if intense mode is active |
 
 The different types of functions are:
 
 Action: This function has a direct effect only and each use has no direct impact on the curse
 Setting: Those are usually ON / OFF or option based and serves to customize your curse, without applying an effect
 Rule: Similar to settings, but are accompanied with punishments if broken
+
+The status are as follow:
+
+New: The function has been added recently. An asterisk is for functions from the previous version so you can see
+
 
 ## WEARER ONLY FUNCTIONS
 
