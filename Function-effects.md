@@ -5,37 +5,55 @@
 
 **Note: for more on cursed item, check the wiki page on this topic**
 
-| Function | Type | Effect | Status | Intense |
-| --- | --- | --- | --- | --- |
-| Function name | Type of effect | Description of the effect | Status of the function | Only work if intense mode is active |
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| Function name | Type of effect | Description of the effect | Status of the function | Only work if intense mode is active | Access level |
 
 The different types of functions are:
 
 Action: This function has a direct effect only and each use has no direct impact on the curse
 Setting: Those are usually ON / OFF or option based and serves to customize your curse, without applying an effect
-Rule: Similar to settings, but are accompanied with punishments if broken
+Rule: Similar to settings, but are accompanied with punishments if broken.
 
 The status are as follow:
 
-New: The function has been added recently. An asterisk is for functions from the previous version so you can see
+New: The function has been added recently.
+Beta: Functions still undergoing tests and changes during a beta, be wary of potential weird development.
+Avoid: Those are functions that either are currently bugged, or that are scheduled to disappear in the future.
+
+Access level:
+W: Designate the wearer as being able to use the function on herself
+P: Public level of access, anyone can use it on the target
+M: Mistress level of access, gives more control but the most restrictive functions are still not open. Includes Public
+O: Owner level of access, pretty much everything outside of a handful of functions are usable. Includes Mistress and Public
+C: Club owner level of access, only one exists and is the one who have her collar on your neck. Can do anything she wishes and includes every other access level except Wearer
+
+When a function exists both as Wearer and another role, two letters will be used
 
 
-## WEARER ONLY FUNCTIONS
+## Basic setting functions
 
-### Basic use and setting functions
+These functions are used to set various opt in and authorizations levels, but also technical settings
 
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| help | Action | Gives general information on the curse |  |  |
-| tip | Action | Allows to see one of the curse tip you have not seen |  |  |
-| tip reset | Action | Resets the list of seen tips |  |  |
-| mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  |
-| owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  |
-| commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  |
-| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  |
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| help | Action | Gives general information on the curse |  |  | W |
+| tip | Action | Allows to see one of the curse tip you have not seen |  |  | W |
+| tip reset | Action | Resets the list of seen tips |  |  | W |
+| commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  | W |
+| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  | W |
+| wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  | W |
+
+
+| mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | W |
+| owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | W |
+
+
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
 | nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function and only change the apparent name |  | X |
 | deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X |
-| wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  |
+
 | eatcommands | Setting | Toggle to hide valid commands sent to manipulate your curse. Default: OFF |  |  |
 | isclassic | Setting | Toggle if a disallowed message according to the rules is still sent, instead of blocked. Default: OFF |  |  |
 | issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  |
