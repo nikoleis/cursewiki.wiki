@@ -33,7 +33,7 @@ When a function exists both as Wearer and another role, two letters will be used
 
 ## Basic setting functions
 
-These functions are used to set various opt in and authorizations levels, but also technical settings
+These functions are for basic settings and information options and are mostly Wearer level
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
@@ -42,24 +42,41 @@ These functions are used to set various opt in and authorizations levels, but al
 | tip reset | Action | Resets the list of seen tips |  |  | W |
 | commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  | W |
 | identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  | W |
+| eatcommands | Setting | Toggle to hide valid commands sent to manipulate your curse. Default: OFF |  |  | W |
+| isclassic | Setting | Toggle if a disallowed message according to the rules is still sent, instead of blocked. Default: OFF |  |  | W |
+| issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  | W |
+| forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  | W |
+| hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  | W |
 | wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  | W |
 
+## Access functions
 
+These functions controls who has access to what
+
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
 | mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | W |
 | owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | W |
 
 
+## Naming functions
+
+These functions are all about setting an user's apparent name or title
+
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
-| nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function and only change the apparent name |  | X |
-| deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X |
+| nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function and only change the apparent name |  | X | W |
+| deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X | W |
 
-| eatcommands | Setting | Toggle to hide valid commands sent to manipulate your curse. Default: OFF |  |  |
-| isclassic | Setting | Toggle if a disallowed message according to the rules is still sent, instead of blocked. Default: OFF |  |  |
-| issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  |
-| forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  |
-| restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  |
-| hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  |
+
+## Curse activation functions
+
+These functions determine when the curse should apply
+
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  | W |
+
 | capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X |
 
 ### Information and advanced settings
