@@ -47,7 +47,10 @@ These functions are for basic settings and information options and are mostly We
 | issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  | W |
 | forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  | W |
 | hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  | W |
+| savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  | W |
 | wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  | W |
+
+
 
 ## Access functions
 
@@ -55,8 +58,12 @@ These functions controls who has access to what
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
+| togglecommand [Command] | Setting | Set the availability of a given command |  |  | W |
 | mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | W |
 | owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | W |
+| blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  | W |
+| quickban | Action | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  | W |
+| capture | Setting | Activates the capacity to be captured when used by the wearer, or starts a capture by others. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X | W |
 
 
 ## Naming functions
@@ -77,28 +84,37 @@ These functions determine when the curse should apply
 | --- | --- | --- | --- | --- | --- |
 | restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  | W |
 
-| capture | Setting | Activates the capacity to be captured. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X |
 
-### Information and advanced settings
 
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  |
-| blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  |
-| showblacklist | Action | Shows the accounts you have blacklisted for the curse |  |  |
-| quickban | Action | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  |
-| listsentences | Action | Gives the list of sentences you have at your disposal |  |  |
-| talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  |
-| savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  |
+## Information functions
 
-### Fun functions
+Those commands are used to receive a variety of information
 
-While not linked to the effect of the curse directly, those functions are available to those with it active
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  | P |
+| showblacklist | Action | Shows the accounts you have blacklisted for the curse |  |  | W |
+
+## Speech functions
+
+Anything regarding how your speech is controlled is found there
+
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| listsentences | Action | Gives the list of sentences you have at your disposal |  |  | W |
+| talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  | W |
+
+
+## Fun functions
+
+While not linked to the effect of the curse directly, those functions are available to those with it active for some fun time with friends
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
 | draw [Number of cards] [Player] | Action | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
 | shuffle | Action | Shuffle the deck of cards |  |  |
+
+
 
 ## PUBLIC
 
