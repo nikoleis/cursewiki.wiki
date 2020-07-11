@@ -193,6 +193,8 @@ Anything regarding how your speech is controlled is found there
 
 Those commands don't fall in others categories
 
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
 | readnote | Action | Allows one to read notes attached to the character |  |  | P |
 | sendnote | Action | Puts a note on the curse bearer, that can be read by owners |  |  | P |
 | note | Action | Attaches a note on the curse wearer, which you can read using readnote |  |  | O |
