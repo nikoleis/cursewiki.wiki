@@ -30,14 +30,13 @@ C: Club owner level of access, only one exists and is the one who have her colla
 
 When a function exists both as Wearer and another role, two letters will be used
 
-
-## Basic setting functions
+## Basic settings
 
 These functions are for basic settings and information options and are mostly Wearer level
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
-| help | Action | Gives general information on the curse |  |  | W |
+| help | Action | Gives general information on the curse. Used by others, gives a link to this wiki page to have the list of functions |  |  | WP |
 | tip | Action | Allows to see one of the curse tip you have not seen |  |  | W |
 | tip reset | Action | Resets the list of seen tips |  |  | W |
 | commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  | W |
@@ -47,55 +46,75 @@ These functions are for basic settings and information options and are mostly We
 | issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  | W |
 | forwardall | Setting | Allows you to receive all whispers from the curse sent to others. Default: OFF |  |  | W |
 | hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  | W |
-| savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  | W |
-| wardrobev2 | Setting | Gives access to the enhanced appearance menu. Default: OFF |  |  | W |
+| savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  | WM |
+| capture | Setting | Activates the capacity to be captured when used by the wearer, or starts a capture by others. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X | W |
+| wardrobev2 | Setting | Gives access to the enhanced appearance menu. May break with wardrobe screen update. Default: OFF |  |  | W |
 
-
-
-## Access functions
+## Access
 
 These functions controls who has access to what
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
 | togglecommand [Command] | Setting | Set the availability of a given command |  |  | W |
-| mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | W |
+| mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | WM |
 | owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | W |
 | blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  | W |
 | quickban | Action | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  | W |
-| capture | Setting | Activates the capacity to be captured when used by the wearer, or starts a capture by others. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X | W |
+| public | Setting | Toggle access to Public level function to non-mistress. Default: ON |  |  | M |
 
-
-## Naming functions
+## Naming
 
 These functions are all about setting an user's apparent name or title
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
 | nickname [ID] [Nickname] | Setting | Gives a nickname to the target, changing the name on your side only. If an owner changed a nickname, it will take precedence. Note that it is different from the Identifier function and only change the apparent name |  | X | W |
+| nickname [Name] | Setting | Same as the user only function in term of role, allows to change your apparent name to the curse wearer. If using doll talk, it could be useful to set yourself a nickname 6 letters long or shorter |  | X | P |
 | deletenickname [ID] | Setting | Removes the nickname given by the function above |  | X | W |
+| respectnickname | Rule | Forces the curse wearer to call you with your nickname, not your character name |  | X | P |
+| blocknickname | Setting | Removes your nickname, and prevent it from being changed |  | X | P |
+| allownickname | Setting | Restores the ability to have your nickname changed |  | X | P |
+| mtitle [ID] [Title] | Setting | Gives a title (such as mistress) to use when one of the rules expect one. If no ID is given, this applies to yourself |  |  | M |
+| mtitle [respectnickname] | Rule | Same as above, but for a given nickname |  |  | M |
+| mnickname [ID] [Nickname] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. Note that an owner given nickname takes precedence. You can omit the ID number to change your own nickname |  | X | M |
 
-
-## Curse activation functions
+## Curse activation
 
 These functions determine when the curse should apply
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
 | restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  | W |
+| enforce [ID] | Setting | Allows to disable or re-enable rule enforcement regarding this mistress in particular. Useful if there's a hierarchy among mistresses. Default: ON |  |  | M |
+| deactivateonpresence [on/off] | Setting | Removes all restrictions in presence of a mistress. Note that it deactivate everything, even restrictions from owners |  |  | M |
 
-
-
-## Information functions
+## Information
 
 Those commands are used to receive a variety of information
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
-| showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  | P |
 | showblacklist | Action | Shows the accounts you have blacklisted for the curse |  |  | W |
+| showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  | P |
+| orgasmcount | Action | Indicates how many orgasms the curse wearer had, useful to ensure that she didn't play behind your back |  |  | P |
+| transgression | Action | Gives a list of past transgressions, preventing the curse bearer to hide her bad habits |  |  | P |
+| listoffcommands | Action | Shows which commands have been blacklisted by the wearer |  |  | P |
+| asylumtimeleft | Action | Allows to know how long the curse wearer has left to stay in the Asylum, given in hours |  |  | P |
+| cursereport | Action | Gives a report on what options and rules are being active on the target |  |  | M |
 
-## Speech functions
+## Rules
+
+Rules that the wearer must follow can be set with those commands. Speech related rules are found in their own section
+
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| respect | Rule | Forces the curse wearer to show respect, by disallowing speaking the person's name without saying "Miss" or "Mistress" before her name and by enforcing the need to kneel |  |  | P |
+| punish | Action | Punishes the curse wearer, making her cry and adding strikes |  |  | P |
+| reward | Action | For good curse wearers, this removes strikes |  |  | P |
+| edge | Action | Edges the target, putting an ahegao face on her. Doesn't interact with the pleasure bar, however |  |  | P |
+
+## Speech
 
 Anything regarding how your speech is controlled is found there
 
@@ -104,71 +123,46 @@ Anything regarding how your speech is controlled is found there
 | listsentences | Action | Gives the list of sentences you have at your disposal |  |  | W |
 | talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  | W |
 
+## Practical
+
+Those commands don't fall in others categories
+
+| readnote | Action | Allows one to read notes attached to the character |  |  | P |
+| sendnote | Action | Puts a note on the curse bearer, that can be read by owners |  |  | P |
+| capture | Action | If the target can be captured, captures her. It prevents her to leave a room for 5 minutes, and if you get inside another room, allows you to beep the victim to call her where you are, assuming she can. Not to be confused with the similar command in the Access section of this doc |  | X | P |
+| changestrikes [Number] | Action | Allows more control on adding or removing strikes than 'punish' and 'reward'. Number can be negative |  |  | M |
+
 
 ## Fun functions
 
 While not linked to the effect of the curse directly, those functions are available to those with it active for some fun time with friends
 
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| draw [Number of cards] [Player] | Action | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  |
-| shuffle | Action | Shuffle the deck of cards |  |  |
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
+| draw [Number of cards] [Player] | Action | Draw cards from a 52 cards deck. If Player is empty, it draws for you |  |  | W |
+| shuffle | Action | Shuffle the deck of cards |  |  | W |
 
-
-
-## PUBLIC
-
-Those functions are open to everyone to use on a cursed individual
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| help | Action | Gives a link to this wiki page to have the list of functions |  |  |
-| orgasmcount | Action | Indicates how many orgasms the curse wearer had, useful to ensure that she didn't play behind your back |  |  |
-| respect | Setting | Forces the curse wearer to show respect, by disallowing speaking the person's name without saying "Miss" or "Mistress" before and by enforcing the need to kneel |  |  |
-| punish | Action | Punishes the curse wearer, making her cry and adding a strike  |  |  |
-| reward | Action | For good curse wearers, this removes a strike |  |  |
-| edge | Action | Edges the target, putting a nice ahegao face on her. Doesn't interact with the pleasure bar |  |  |
-| asylumtimeleft | Action | Allows to know how long the curse wearer has left in the Asylum, given in hours |  |  |
-| readnote | Action | Allows one to read notes attached to the character |  |  |
-| sendnote | Action | Puts a note on the curse bearer, that can be read by owners |  |  |
-| nickname [Name] | Setting | Same as the user only function, allows to change your apparent name to the curse wearer. If using doll talk, it could be useful to set yourself a nickname 6 letters long or shorter |  | X |
-| respectnickname | Rule | Forces the curse wearer to call you with your nickname, not your character name |  | X |
-| blocknickname | Setting | Removes your nickname, and prevent it from being changed |  | X |
-| allownickname | Setting | Restores the ability to have your nickname changed |  | X |
-| capture | Action | If the target can be captured, captures her. It prevents her to leave a room for 5 minutes, and if you get inside another room, allows you to beep the victim to call her where you are, assuming she can |  | X |
 
 ## MISTRESS
 
-These functions are limited to people set as Mistress. Note that an Owner is also a Mistress by definition
 
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| showstrikes | Action | Shows how many strikes the slave has accumulated. Resets every week |  |  |
-| changestrikes [Number] | Action | Allows more control on adding or removing strikes than 'punish' and 'reward'. Number can be negative |  |  |
-| cursereport | Action | Gives a report on what options and rules are being active on the target |  |  |
-| savecolor | Setting | Same as the self usage function, saves colors to apply to cursed bindings |  |  |
-| mistress [ID] | Setting | Defines the person with said ID as another mistress |  |  |
-| enforce [ID] | Setting | Allows to disable or re-enable rule enforcement regarding this mistress in particular. Default: ON |  |  |
-| public | Setting | Toggle access to Public level function to non-mistress. Default: ON |  |  |
-| deactivateonpresence [on/off] | Setting | Removes all restriction in presence of a mistress. Note that it deactivate everything, even commands from owners |  |  |
-| mtitle [ID] [Title] | Setting | Gives a title (such as mistress) to use when one of the rules expect one. If no ID is given, this applies to yourself |  |  |
-| mtitle [respectnickname] | Rule | ? |  |  |
-| mnickname [ID] [Nickname] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. Note that an owner given nickname takes precedence. You can omit the ID number to change your own nickname |  | X |
-| speech | Setting | Toggle for activating the wordban. Default: ON |  |  |
-| banword [word] | Rule | Bans the word in question from being used |  |  |
-| banbegging [on/off] | Rule | Shortcut to ban words such as "Please" |  |  |
-| banfirstperson [on/off] | Rule | Shortcut to ban words such as "I" or "Me" |  |  |
-| contractions | Rule | Ban the use of contractions, for example, I'll, I won't ... warning, it blocks all words containing ' so you cannot summon Chtulhu under that rule. Works regardless of language spoken |  |  |
-| dolltalk | Rule | Limits the curse wearer to 5 words per sentence, none able to be more than 6 letters long. Remember this when you give forced sentences to say as you might prevent the person from speaking entirely! Similarly, if you request a given title or nickname, try to make it fit those 6 letters so they can be used (and enforced). The talk function ignores this rule |  |  |
-| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  |
-| naked | Rule | Removes all clothes on the target |  |  |
-| clothed | Rule | Removes the rule about being naked |  |  |
-| vibes | Rule | Sets all vibes to the speed set by vibratorintensity (see below) |  |  |
-| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators |  |  |
-| permakneel | Rule | Keeps the curse wearer on his knees |  |  |
-| savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once |  |  |
-| loadpreset [Name] | Rule | Loads all the items from the given curse preset |  |  |
-| loadpresetcurses [Name] | Rule | Only loads the cursed groups without changing the current items |  |  |
+
+
+| speech | Setting | Toggle for activating the wordban. Default: ON |  |  | M |
+| banword [word] | Rule | Bans the word in question from being used |  |  | M |
+| banbegging [on/off] | Rule | Shortcut to ban words such as "Please" |  |  | M |
+| banfirstperson [on/off] | Rule | Shortcut to ban words such as "I" or "Me" |  |  | M |
+| contractions | Rule | Ban the use of contractions, for example, I'll, I won't ... warning, it blocks all words containing ' so you cannot summon Chtulhu under that rule. Works regardless of language spoken |  |  | M |
+| dolltalk | Rule | Limits the curse wearer to 5 words per sentence, none able to be more than 6 letters long. Remember this when you give forced sentences to say as you might prevent the person from speaking entirely! Similarly, if you request a given title or nickname, try to make it fit those 6 letters so they can be used (and enforced). The talk function ignores this rule |  |  | M |
+| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  | M |
+| naked | Rule | Removes all clothes on the target |  |  | M |
+| clothed | Rule | Removes the rule about being naked |  |  | M |
+| vibes | Rule | Sets all vibes to the speed set by vibratorintensity (see below) |  |  | M |
+| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators |  |  | M |
+| permakneel | Rule | Keeps the curse wearer on his knees |  |  | M |
+| savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once |  |  | M |
+| loadpreset [Name] | Rule | Loads all the items from the given curse preset |  |  | M |
+| loadpresetcurses [Name] | Rule | Only loads the cursed groups without changing the current items |  |  | M |
 
 ## OWNER FUNCTIONS
 
