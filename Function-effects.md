@@ -48,6 +48,10 @@ These functions are for basic settings and information options and are mostly We
 | hidedisplay | Setting | Choose to hide who has the curse active in a chatroom (the icon above their head). Default: OFF |  |  | W |
 | savecolors | Setting | Saves the colors used in all slots for when the curse reapply items |  |  | WM |
 | capture | Setting | Activates the capacity to be captured when used by the wearer, or starts a capture by others. When captured, you cannot leave a room for 5 minutes, and the one that captured you can summon you by beeping you from another room. Default: OFF |  | X | W |
+| savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once. See 'curseitems' in the Rules section for cursed items |  |  | M |
+| loadpreset [Name] | Rule | Loads all the items from the given curse preset |  |  | M |
+| loadpresetcurses [Name] | Rule | Only loads the cursed groups without changing the current items |  |  | M |
+| clearcurses | Action | Removes all curses on the bearer, allowing to start from a clean slate |  |  | O |
 | wardrobev2 | Setting | Gives access to the enhanced appearance menu. May break with wardrobe screen update. Default: OFF |  |  | W |
 
 ## Access
@@ -58,10 +62,14 @@ These functions controls who has access to what
 | --- | --- | --- | --- | --- | --- |
 | togglecommand [Command] | Setting | Set the availability of a given command |  |  | W |
 | mistress [ID] | Setting | Makes the character with this ID a mistress regarding the curse, giving some more access |  |  | WM |
-| owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | W |
+| owner [ID] | Setting | Makes the character with this ID an owner, giving pretty much full access to the curse |  |  | WO |
+| restrainplay | Setting | Blocks the use of the 'mistress' and 'owner' function for the wearer |  |  | O |
 | blacklist [ID] | Setting | Adds or remove a given ID in your curse related blacklist. Note that it is NOT the blacklist of your character. The ID is the one in game |  |  | W |
 | quickban | Action | Bans known recurrent trolls and your own blacklist in a room you are admin of |  |  | W |
 | public | Setting | Toggle access to Public level function to non-mistress. Default: ON |  |  | M |
+| fullpublic | Setting | Sets the victim to be fully public. This means everyone can use Mistress tier functions on the curse bearer |  |  | O |
+| disableblocking | Setting | Makes all commands available, every commands requiring to opt-in (such as leash) are active. Use with care |  | X | O |
+| looseowner | Setting | Gives access to club owner specific function part of the Club, to all curse owners |  |  | C |
 
 ## Naming
 
@@ -77,7 +85,11 @@ These functions are all about setting an user's apparent name or title
 | allownickname | Setting | Restores the ability to have your nickname changed |  | X | P |
 | mtitle [ID] [Title] | Setting | Gives a title (such as mistress) to use when one of the rules expect one. If no ID is given, this applies to yourself |  |  | M |
 | mtitle [respectnickname] | Rule | Same as above, but for a given nickname |  |  | M |
+| otitle [ID] [Title] | Setting | Sets the title that the curse bearer must use when asked to show respect to the given person. Ignoring the ID makes it change your title |  |  | O |
+| ctitle [Title] | Setting | Gives a title to respect for the curse bearer. It takes precedence over other similar functions |  |  | C |
 | mnickname [ID] [Nickname] | Setting | Gives a nickname to the given member that the curse bearer will see instead of the name. Note that an owner given nickname takes precedence. You can omit the ID number to change your own nickname |  | X | M |
+| onickname [ID] [Name] | Action | Gives a nickname to the given member that the curse bearer will see instead of the name. This one has priority over public or mistress given nicknames. You can omit the ID number to change your own nickname |  | X | O |
+
 
 ## Curse activation
 
@@ -88,6 +100,8 @@ These functions determine when the curse should apply
 | restraintvanish | Setting | Removes cursed restraints when the curse is disabled. Useful for example when the curse is only active when an owner is here. Default: OFF |  |  | W |
 | enforce [ID] | Setting | Allows to disable or re-enable rule enforcement regarding this mistress in particular. Useful if there's a hierarchy among mistresses. Default: ON |  |  | M |
 | deactivateonpresence [on/off] | Setting | Removes all restrictions in presence of a mistress. Note that it deactivate everything, even restrictions from owners |  |  | M |
+| disablepunishments | Setting | Makes it so the curse only warn you, without adding restraints from time to time for disobeying. Useful to not get your own restraints overridden, or to test things |  |  | O |
+| onlyonpresence | Setting | Makes it so the rules are only active when an owner is in the same room as you |  |  | O |
 
 ## Information
 
@@ -102,6 +116,14 @@ Those commands are used to receive a variety of information
 | listoffcommands | Action | Shows which commands have been blacklisted by the wearer |  |  | P |
 | asylumtimeleft | Action | Allows to know how long the curse wearer has left to stay in the Asylum, given in hours |  |  | P |
 | cursereport | Action | Gives a report on what options and rules are being active on the target |  |  | M |
+| speechreport | Action | Gives the list of effects altering and controlling speech |  |  | WO |
+| showmistresses | Action | Shows the list of mistress according to the curse |  |  | WO |
+| showowners | Action | Shows the list of owners according to the curse |  |  | WO |
+| showenforced | Action | Offers a list of all enforced rules on the character |  |  | WO |
+| shownicknames | Action | Gives the list of nicknames and who they are associated with |  |  | WO |
+| configreport | Action | Gives information on several configuration options |  |  | WO |
+| listpresets | Action | Shows all presets created for the curse |  |  | WO |
+
 
 ## Rules
 
@@ -109,10 +131,35 @@ Rules that the wearer must follow can be set with those commands. Speech related
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
+| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  | M |
 | respect | Rule | Forces the curse wearer to show respect, by disallowing speaking the person's name without saying "Miss" or "Mistress" before her name and by enforcing the need to kneel |  |  | P |
 | punish | Action | Punishes the curse wearer, making her cry and adding strikes |  |  | P |
 | reward | Action | For good curse wearers, this removes strikes |  |  | P |
 | edge | Action | Edges the target, putting an ahegao face on her. Doesn't interact with the pleasure bar, however |  |  | P |
+| kneel | Action | Puts the target on her knees, whenever possible |  |  | M |
+| permakneel | Rule | Keeps the curse wearer on his knees |  |  | M |
+| naked | Rule | Removes all clothes on the target |  |  | M |
+| clothed | Rule | Removes the rule about being naked |  |  | M |
+| afk | Rule | Punishes the victim whenever she is set AFK. Requires the option to set the AFK icon to be toggled on |  |  | O |
+| vibes | Rule | Forces all vibes to the speed set by vibratorintensity (see below) |  |  | M |
+| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators |  |  | M |
+| asylum [Hours] | Rule | Adds or removes a number of hours to the time to spend at the asylum |  |  | O |
+| sendasylum | Action | Sends the wearer to the asylum |  |  | O |
+| sensdep | Setting | Overrides the sensory deprivation settings in the menu and forces those to maximum effect |  | X | O |
+| norescue | Setting | Blocks access to the maid service and other methods of getting free |  | X | O |
+| leash | Setting | Toggle to allow for leashing. A leashed curse bearer can be called by an owner by beeping her three time, moving her from another room. Note that the leashed character need to be able to join the room |  | X | O |
+| preventdc | Setting | When disconnecting, if the room the character was is still existing and can be joined, the character will be pulled back in it immediately, preventing fleeing altogether |  | X | O |
+| meterlocked | Setting | Sets the arousal meter to automatic, preventing manual control |  | X | O |
+| meteroff | Setting | Removes the arousal meter entirely |  | X | O |
+| secretorgasm | Setting | Hides the arousal meter from the cursed person, without deactivating it |  | X | O |
+| forbidorgasm | Rule | Punishes the curse wearer whenever she has an orgasm, when using the arousal meter |  |  | O |
+| blockorgasm | Setting | Entirely prevents having an orgasm from the arousal meter |  |  | O |
+| blockooc | Rule | Stops the use of OOC communication with parenthesis. Doesn't block whispers however |  | X | O |
+| safeword | Setting | Removes access to the Safeword feature present in rooms |  | X | O |
+| fullblindfold | Setting | Makes it so all blindfolds have total effect |  |  | WO |
+| locknewsub | Setting | Prevents the curse bearer from collaring subs altogether |  | X | C |
+| lockowner | Setting | Removes the ability to remove your collar, be it trial or normal |  | X | C |
+| locknewlover | Setting | Prevents the curse bearer to have new lovers |  | X | C |
 
 ## Speech
 
@@ -120,8 +167,27 @@ Anything regarding how your speech is controlled is found there
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
-| listsentences | Action | Gives the list of sentences you have at your disposal |  |  | W |
+| listsentences | Action | Gives the list of sentences you have at your disposal |  |  | WO |
 | talk [Target ID] [Sentence ID] | Action | When your speech is restrained, allows to use one of the preset sentences. For a better explanation, see the "Restricted speech" page |  |  | W |
+| speech | Setting | Toggle for activating the word ban. Default: ON |  |  | M |
+| banword [word] | Rule | Bans the word in question from being used |  |  | M |
+| clearwords | Setting | Removes all banned words from the list |  |  | O |
+| banbegging [on/off] | Rule | Shortcut to ban words such as "Please" |  |  | M |
+| banfirstperson [on/off] | Rule | Shortcut to ban words such as "I" or "Me" |  |  | M |
+| contractions | Rule | Ban the use of contractions, for example, I'll, I won't ... warning, it blocks all words containing ' so you cannot summon Chtulhu under that rule. Works regardless of language spoken |  |  | M |
+| dolltalk | Rule | Limits the curse wearer to 5 words per sentence, none able to be more than 6 letters long. Remember this when you give forced sentences to say as you might prevent the person from speaking entirely! Similarly, if you request a given title or nickname, try to make it fit those 6 letters so they can be used (and enforced). The talk function ignores this rule |  |  | M |
+| enforceentrymessage | Rule | Toggle if the cursed person need to speak a sentence upon entering a room |  |  | O |
+| entrymessage | Setting | Gives the sentence that must be spoken upon entering a room with the rule above. Note that the sentence should respect the rules on speech given to be able to be said, and it could be problematic if there are several owners present |  |  | O |
+| restrainedspeech | Rule | Defines if speech restraining rules are active. Default: ON |  | X | O |
+| self [Name] | Setting | Sentences can have a %self% tag that serves as a placeholder on how you self designate yourself. Default: "I" |  | X | O |
+| target [Target ID] [Target] | Setting | Defines a new target for the 'talk' command. Target ID is the tag you use and Target, the word used. Having the Target empty allows to delete a given ID |  | X | O |
+| sentence [Sentence ID] [Sentence] | Setting | Defines a new sentence for the 'talk' command. Sentence ID is the tag you use and Sentence, the sentence used. Having the sentence empty allows to delete a given ID |  | X | O |
+| forcedsay [Sentence] | Setting | Makes the target speak and say what is told. While you need to be able to speak, it does circumvent rules like dolltalk |  | X | O |
+| say [Sentence] | Rule | Asks the target to say a specific sentence, filling the text box for her. She is however free to disobey, or try to. This allows to ignore rules like dolltalk for this sentence in particular |  | X | O |
+| fullmute | Setting | Prevents the curse bearer to send normal messages altogether. Note that this is not a rule, as there are no punishments for trying |  | X | O |
+| enablesound | Rule | Variation on the sentence above, limits to one sound or its variation, as shown below |  | X | O |
+| sound [Sound] | Setting | Defines an allowed sound. Allows some punctuation such as .',!?- as variation for the curse bearer. A sound only requires letters to be in the same order, so 'bark' would also allow 'baaaaaark' or 'bark?' but not 'brak'  |  | X | O |
+| retype | Setting | The wearer will no longer need to retype the whole message when it contains a transgression |  |  | O |
 
 ## Practical
 
@@ -129,8 +195,17 @@ Those commands don't fall in others categories
 
 | readnote | Action | Allows one to read notes attached to the character |  |  | P |
 | sendnote | Action | Puts a note on the curse bearer, that can be read by owners |  |  | P |
+| note | Action | Attaches a note on the curse wearer, which you can read using readnote |  |  | O |
+| guestnotes | Setting | Toggle to allow or not everyone to attach a note to the victim |  |  | O |
+| readnotes | Action | Reads all the notes attached so far to the character |  |  | O |
 | capture | Action | If the target can be captured, captures her. It prevents her to leave a room for 5 minutes, and if you get inside another room, allows you to beep the victim to call her where you are, assuming she can. Not to be confused with the similar command in the Access section of this doc |  | X | P |
 | changestrikes [Number] | Action | Allows more control on adding or removing strikes than 'punish' and 'reward'. Number can be negative |  |  | M |
+| clearpunishments | Setting | Clears the current list of punishments displayed when using the transgressions command |  |  | O |
+| resetorgasmcount | Action | Resets the amount of registered orgasms logged on the curse wearer |  |  | O |
+| reminders| Setting | Set if reminders are active or not |  |  | O |
+| reminderinterval [Seconds] | Setting | Sets the time between two reminders to be displayed |  |  | O |
+| clearallreminders | Action | Removes all reminders created thus far |  |  | O |
+| togglereminder [Reminder] | Setting | Sets a reminder to be given at the specified interval above |  |  | O |
 
 
 ## Fun functions
@@ -143,134 +218,16 @@ While not linked to the effect of the curse directly, those functions are availa
 | shuffle | Action | Shuffle the deck of cards |  |  | W |
 
 
-## MISTRESS
-
-
-
-
-| speech | Setting | Toggle for activating the wordban. Default: ON |  |  | M |
-| banword [word] | Rule | Bans the word in question from being used |  |  | M |
-| banbegging [on/off] | Rule | Shortcut to ban words such as "Please" |  |  | M |
-| banfirstperson [on/off] | Rule | Shortcut to ban words such as "I" or "Me" |  |  | M |
-| contractions | Rule | Ban the use of contractions, for example, I'll, I won't ... warning, it blocks all words containing ' so you cannot summon Chtulhu under that rule. Works regardless of language spoken |  |  | M |
-| dolltalk | Rule | Limits the curse wearer to 5 words per sentence, none able to be more than 6 letters long. Remember this when you give forced sentences to say as you might prevent the person from speaking entirely! Similarly, if you request a given title or nickname, try to make it fit those 6 letters so they can be used (and enforced). The talk function ignores this rule |  |  | M |
-| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  | M |
-| naked | Rule | Removes all clothes on the target |  |  | M |
-| clothed | Rule | Removes the rule about being naked |  |  | M |
-| vibes | Rule | Sets all vibes to the speed set by vibratorintensity (see below) |  |  | M |
-| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators |  |  | M |
-| permakneel | Rule | Keeps the curse wearer on his knees |  |  | M |
-| savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once |  |  | M |
-| loadpreset [Name] | Rule | Loads all the items from the given curse preset |  |  | M |
-| loadpresetcurses [Name] | Rule | Only loads the cursed groups without changing the current items |  |  | M |
-
-## OWNER FUNCTIONS
-
-Only owners can use those functions. This includes the club owner, 
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| note | Action | Attaches a note on the curse wearer, which you can read using readnote (see Public functions) |  |  |
-| onickname [ID] [Name] | Action | Gives a nickname to the given member that the curse bearer will see instead of the name. This one has priority over public or mistress given nicknames. You can omit the ID number to change your own nickname |  | X |
-| asylum [Hours] | Rule | Adds or removes a number of hours to the time to spend at the asylum |  |  |
-| sendasylum | Action | Sends the wearer to the asylum |  |  |
-| owner [ID] | Setting | Sets the given person as an owner |  |  |
-| otitle [ID] [Title] | Setting | Sets the title that the curse bearer must use when asked to show respect to the given person. Ignoring the ID makes it change your title |  |  |
-| clearpunishments | Setting | Clears the current list of punishments displayed when using the transgressions command |  |  |
-| retype | Setting | The wearer will no longer need to retype the whole message when it contains a transgression |  |  |
-| resetorgasmcount | Action | Resets the amount of registered orgasms logged on the curse wearer |  |  |
-| reminders| Setting | Set if reminders are active or not |  |  |
-| reminderinterval [Seconds] | Setting | Sets the time between two reminders to be displayed |  |  |
-| clearallreminders | Action | Removes all reminders created thus far |  |  |
-| togglereminder [Reminder] | Setting | Sets a reminder to be given at the specified interval above |  |  |
-| guestnotes | Setting | Toggle to allow or not everyone to attach a note to the victim |  |  |
-| readnotes | Action | Reads all the notes attached so far to the character |  |  |
-| fullpublic | Setting | Sets the victim to be fully public. This means everyone can use Mistress tier functions on the curse bearer |  |  |
-| afk | Rule | Punishes the victim whenever she is set AFK. Requires the option to set the AFK icon to be toggled on |  |  |
-| restrainplay | Setting | Blocks the use of the 'mistress' and 'owner' function for the wearer |  |  |
-| disablepunishments | Setting | Makes it so the curse only warn you, without adding restraints from time to time for disobeying. Useful to not get your own restraints overridden, or to test things |  |  |
-| onlyonpresence | Setting | Makes it so the rules are only active when an owner is in the same room as you |  |  |
-| sensdep | Setting | Overrides the sensory deprivation settings in the menu and forces those to maximum effect |  | X |
-| norescue | Setting | Blocks access to the maid service and other methods of getting free |  | X |
-| leash | Setting | Toggle to allow for leashing. A leashed curse bearer can be called by an owner by beeping her three time, moving her from another room. Note that the leashed character need to be able to join the room |  | X |
-| preventdc | Setting | When disconnecting, if the room the character was is still existing and can be joined, the character will be pulled back in it immediately, preventing fleeing altogether |  | X |
-| meterlocked | Setting | Sets the arousal meter to automatic, preventing manual control |  | X |
-| meteroff | Setting | Removes the arousal meter entirely |  | X |
-| secretorgasm | Setting | Hides the arousal meter from the cursed person, without deactivating it |  | X |
-| blockooc | Rule | Stops the use of OOC communication with parenthesis. Doesn't block whispers however |  | X |
-| safeword | Setting | Removes access to the Safeword feature present in rooms |  | X |
-| disableblocking | Setting | Makes all commands available, every commands requiring to opt-in (such as leash) are active. Use with care |  | X |
-| enforceentrymessage | Rule | Toggle if the cursed person need to speak a sentence upon entering a room |  |  |
-| entrymessage | Setting | Gives the sentence that must be spoken upon entering a room with the rule above. Note that the sentence should respect the rules on speech given to be able to be said, and it could be problematic if there are several owners present |  |  |
-| clearwords | Setting | Removes all banned words from the list |  |  |
-
-### Speech
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| restrainedspeech | Rule | Defines if speech restraining rules are active. Default: ON |  | X |
-| self [Name] | Setting | Sentences can have a %self% tag that serves as a placeholder on how you self designate yourself. Default: "I" |  | X |
-| target [Target ID] [Target] | Setting | Defines a new target for the 'talk' command. Target ID is the tag you use and Target, the word used. Having the Target empty allows to delete a given ID |  | X |
-| sentence [Sentence ID] [Sentence] | Setting | Defines a new sentence for the 'talk' command. Sentence ID is the tag you use and Sentence, the sentence used. Having the sentence empty allows to delete a given ID |  | X |
-| listsentences | Action | Lists the sentences at the target's disposal, same as the self use function |  | X |
-| forcedsay [Sentence] | Setting | Makes the target speak and say what is told. While you need to be able to speak, it does circumvent rules like dolltalk |  | X |
-| say [Sentence] | Rule | Asks the target to say a specific sentence, filling the text box for her. She is however free to disobey, or try to. This allows to ignore rules like dolltalk for this sentence in particular |  | X |
-| fullmute | Setting | Prevents the curse bearer to send normal messages altogether. Note that this is not a rule, as there are no punishments for trying |  | X |
-| enablesound | Rule | Variation on the sentence above, limits to a list of sounds |  | X |
-| sound [Sound] | Setting | Defines an allowed sound. Allows some punctuation such as .',!?- as variation for the curse bearer. A sound only requires letters to be in the same order, so 'bark' would also allow 'baaaaaark' or 'bark?' but not 'brak'  |  | X |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| forbidorgasm | Rule | Punishes the curse wearer whenever she has an orgasm, when using the arousal meter |  |  |
-| blockorgasm | Setting | Entirely prevents having an orgasm from the arousal meter |  |  |
-|  | Setting |  |  |  |
-| clearcurses | Action | Removes all curses on the bearer, allowing to start from a clean slate |  |  |
-|  | Setting |  |  |  |
-|  | Setting |  |  |  |
-
-
-### Built-in club rules
+## Built-in club rules
 **IMPORTANT, THESE NEED TO BE ENABLED BY THE CLUB OWNER, AND ARE NOT DISABLED IF THE CURSE IS TURNED OFF
 
 This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu, and exists only for the looseowner option
 
 | Function | Type | Effect | Version | Intense |
 | --- | --- | --- | --- | --- |
-| forcedlabor | Action | Send the target to work as a maid, to serve drinks in rooms |  |  |
-| remoteself | Setting | Prevents the use of remote on your own vibrators |  |  |
-| remoteblock | Setting | Prevents the use of remote on any vibrators |  |  |
-| unlockself | Setting | Blocks the use of keys on your own bindings |  |  |
-| keyblock | Setting | Removes the use of keys entirely |  |  |
-| blockchange | Setting | Removes access to the wardrobe entirely |  |  |
-
-
-## OWNERS/WEARER FUNCTIONS
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| speechreport | Action | Gives the list of effects altering and controlling speech |  |  |
-| showmistresses | Action | Shows the list of mistress according to the curse |  |  |
-| showowners | Action | Shows the list of owners according to the curse |  |  |
-| showenforced | Action | Offers a list of all enforced rules on the character |  |  |
-| shownicknames | Action | Gives the list of nicknames and who they are associated with |  |  |
-| configreport | Action | Gives information on several configuration options |  |  |
-| listpresets | Action | Shows all presets created for the curse |  |  |
-|  | Setting |  |  |  |
-| fullblindfold | Setting | Makes it so all blindfolds have total effect |  |  |
-
-### Configurations
-- isclassic //Note: The curse will send messages containing transgressions along with the punishment
-
-## CLUB OWNER FUNCTIONS
-
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
-| ctitle [Title] | Setting | Gives a title to respect for the curse bearer. It takes precedence over other similar functions |  |  |
-| looseowner | Setting | Gives access to club owner specific function part of the Club, to all curse owners |  |  |
-| locknewsub | Setting | Prevents the curse bearer from collaring subs altogether |  | X |
-| lockowner | Setting | Removes the ability to remove your collar, be it trial or normal |  | X |
-| locknewlover | Setting | Prevents the curse bearer to have new lovers |  | X |
+| forcedlabor | Action | Send the target to work as a maid, to serve drinks in rooms |  |  | C |
+| remoteself | Setting | Prevents the use of remote on your own vibrators |  |  | C |
+| remoteblock | Setting | Prevents the use of remote on any vibrators |  |  | C |
+| unlockself | Setting | Blocks the use of keys on your own bindings |  |  | C |
+| keyblock | Setting | Removes the use of keys entirely |  |  | C |
+| blockchange | Setting | Removes access to the wardrobe entirely |  |  | C |
