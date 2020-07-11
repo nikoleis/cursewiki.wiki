@@ -23,9 +23,13 @@ Avoid: Those are functions that either are currently bugged, or that are schedul
 
 Access level:
 W: Designate the wearer as being able to use the function on herself
+
 P: Public level of access, anyone can use it on the target
+
 M: Mistress level of access, gives more control but the most restrictive functions are still not open. Includes Public
+
 O: Owner level of access, pretty much everything outside of a handful of functions are usable. Includes Mistress and Public
+
 C: Club owner level of access, only one exists and is the one who have her collar on your neck. Can do anything she wishes and includes every other access level except Wearer
 
 When a function exists both as Wearer and another role, two letters will be used
