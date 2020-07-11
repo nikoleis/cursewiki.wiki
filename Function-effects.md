@@ -225,8 +225,8 @@ While not linked to the effect of the curse directly, those functions are availa
 
 This is because it isn't the curse saving this, but the character, being functions present in the base game. These functions are merely shortcuts for the Club owner instead of opening the interaction menu, and exists only for the looseowner option
 
-| Function | Type | Effect | Version | Intense |
-| --- | --- | --- | --- | --- |
+| Function | Type | Effect | Status | Intense | Access |
+| --- | --- | --- | --- | --- | --- |
 | forcedlabor | Action | Send the target to work as a maid, to serve drinks in rooms |  |  | C |
 | remoteself | Setting | Prevents the use of remote on your own vibrators |  |  | C |
 | remoteblock | Setting | Prevents the use of remote on any vibrators |  |  | C |
