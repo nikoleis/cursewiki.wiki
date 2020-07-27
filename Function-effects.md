@@ -115,7 +115,7 @@ Those commands are used to receive a variety of information
 | showblacklist | Action | Shows the accounts you have blacklisted for the curse |  |  | Wearer |
 | showstrikes | Action | Shows the number of time you have broken the curse in recent days. The number can also be modified by a mistress |  |  | Public |
 | orgasmcount | Action | Indicates how many orgasms the curse wearer had, useful to ensure that she didn't play behind your back |  |  | Public |
-| transgression | Action | Gives a list of past transgressions, preventing the curse bearer to hide her bad habits |  |  | Public |
+| transgressions | Action | Gives a list of past transgressions, preventing the curse bearer to hide her bad habits |  |  | Public |
 | listoffcommands | Action | Shows which commands have been blacklisted by the wearer |  |  | Public |
 | asylumtimeleft | Action | Allows to know how long the curse wearer has left to stay in the Asylum, given in hours |  |  | Public |
 | cursereport | Action | Gives a report on what options and rules are being active on the target |  |  | Mistress |
