@@ -255,6 +255,7 @@ Not all functions are easy to make use correctly, so some example uses are given
 
 As a reminder, you use a command with #[Name of the person you are whispering to, or your name if a wearer function] [Function name] [Parameters, if any]. In our case, we will assume we are targeting a character named "Target", who is the only one who need the Curse installed. The functions will be applied as they go so to stay coherent if you do these all in order. You can copy these and replace the name to follow this tutorial with a friend / victim to get an idea on how it work.
 
+We assume you are using Intense mode, as the more complex functions tends to require it. You can read it still if you desire not use it.
 
 #Target wardrobev2
 
@@ -283,8 +284,6 @@ For this command, put a binding on Target's torso, such as a harness
 The harness on Target will be cursed for one hour. Target should try to remove it to understand the effect
 
 
-For these commands onward, we assume you are using Intense mode. You can read it still if you desire not use it.
-
 #Target restrainedspeech
 
 The Owner using this on Target will limit her ability to speak. Trying should punish Target
@@ -301,16 +300,16 @@ With Target using this, a list of allowed combinations of sentences will be give
 
 #Target talk miss leave
 
-Now Target should be saying something akin of "May I take a leave, Miss"
+Now Target should be saying something akin of "May I be excused, miss?"
 
 
 With this, we will now clean everything to start from a clean slate
 
 #Target restrainedspeech (only if you activated it doing the Intense part)
 
-#Target curseitem torso
+#Target curseitem torso (if the item is still cursed)
 
-#Target nickname
+#Target deletenickname [ID]
 
 Are used by the owner and then
 
