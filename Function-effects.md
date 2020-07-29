@@ -43,8 +43,8 @@ These functions are for basic settings and information options and are mostly We
 | help | Action | Gives general information on the curse. Used by others, gives a link to this wiki page to have the list of functions |  |  | Wearer, Public |
 | tip | Action | Allows to see one of the curse tip you have not seen |  |  | Wearer |
 | tip reset | Action | Resets the list of seen tips |  |  | Wearer |
-| commandchar [character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  | Wearer |
-| identifier [name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  | Wearer |
+| commandchar [Character] | Setting | Defines the character used for command, among four choices: # $ & !. Default: # |  |  | Wearer |
+| identifier [Name] | Setting | Defines the identifier used by the curse for target you. Useful if multiple people have the same name in the room or if the nickname has been changed. Default: the character's name |  |  | Wearer |
 | eatcommands | Setting | Toggle to hide valid commands sent to manipulate your curse. Default: OFF |  |  | Wearer |
 | isclassic | Setting | Toggle if a disallowed message according to the rules is still sent, instead of blocked. Default: OFF |  |  | Wearer |
 | issilent | Setting | Curse messages are silent to all but the wearer. Doesn't hide whispered results for a wrong command. Default: OFF |  |  | Wearer |
@@ -141,7 +141,7 @@ Rules that the wearer must follow can be set with those commands. Speech related
 | clothed | Rule | Removes the rule about being naked | NEW |  | Mistress |
 | afk | Rule | Punishes the victim whenever she is set AFK. Requires the option to set the AFK icon to be toggled on |  |  | Owner |
 | vibes | Rule | Forces all vibes to the speed set by vibratorintensity (see below) |  |  | Mistress |
-| vibratorintensity [off,low, medium, high, max] | Rule | Sets the speed for forced vibrators | NEW |  | Mistress |
+| vibratorintensity [off, low, medium, high, max] | Rule | Sets the speed for forced vibrators | NEW |  | Mistress |
 | asylum [Hours] | Rule | Adds or removes a number of hours to the time to spend at the asylum |  |  | Owner |
 | sendasylum | Action | Sends the wearer to the asylum | NEW |  | Owner |
 | triggerword [Sentence] | Setting | Sets a trigger word that allows to block the victim to interact for a given time upon hearing this word. Default: None | NEW |  | Owner |
@@ -168,7 +168,7 @@ A subset of rules, those functions are all about cursed gears and clothes
 
 | Function | Type | Effect | Status | Intense | Access |
 | --- | --- | --- | --- | --- | --- |
-| curseitem [group] [hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  | Mistress |
+| curseitem [Group] [Hours] | Rule | Forces the equipped item in this group to not be removable. If the curse bearer tries, it will be counted as a breach of rule and reapply the item after a punishment is delivered. The item stays cursed for the duration, not giving any number means it will always stay on. The maximum duration is 7 days |  |  | Mistress |
 | listpresets | Action | Shows all presets created for the curse | NEW |  | Wearer, Owner |
 | savepreset [Name] | Setting | Saves the current items as a curse preset to quickly set several items at once. See 'curseitems' in the Rules section for cursed items | NEW |  | Mistress |
 | loadpreset [Name] | Rule | Loads all the items from the given curse preset | NEW |  | Mistress |
@@ -247,3 +247,53 @@ This is because it isn't the curse saving this, but the character, being functio
 | unlockself | Setting | Blocks the use of keys on your own bindings |  |  | Club |
 | keyblock | Setting | Removes the use of keys entirely |  |  | Club |
 | blockchange | Setting | Removes access to the wardrobe entirely |  |  | Club |
+
+
+# Examples of use
+
+Not all functions are easy to make use correctly, so some example uses are given. Note that you pretty much are required to be two, except for Wearer level functions, so it could be a good idea to go in a private room to experiment, and take notes of what works for you or not, without being spammed with outside messages.
+
+As a reminder, you use a command with #[Name of the person you are whispering to, or your name if a wearer function] [Function name] [Parameters, if any]. In our case, we will assume we are targeting a character named "Target", who is the only one who need the Curse installed. The functions will be applied as they go so to stay coherent if you do these all in order. You can copy these and replace the name to follow this tutorial with a friend / victim to get an idea on how it work.
+
+#Target wardrobev2
+This function should be used by Target. This gives access to an upgraded wardrobe, and is the typical example of a toggle function. Using it again will remove access to it, but really, it is by far the best reason to use Curse
+
+#Target owner [ID]
+Again, Target is the one using this function and gives almost full access to the other person. You need to give their ID so the final result should be like #Target owner 12345
+
+#Target showowners
+Both can use this function, it will confirm that our new owner has been set correctly. If not, repeat the previous command with the first ID to remove the wrongly added Owner
+
+#Target nickname [NewName]
+The new owner can now define her visible name for Target. Note that this won't change the name to use for commands!
+
+For this command, put a binding on Target's torso, such as a harness
+#Target curseitem torso 1
+The harness on Target will be cursed for one hour. Target should try to remove it to understand the effect
+
+For these commands onward, we assume you are using Intense mode. You can read it still if you desire not use it.
+
+#Target restrainedspeech
+The Owner using this on Target will limit her ability to speak. Trying should punish Target
+
+#Target talk
+Target need to use this. When using this, normally the command will fail. However, take a note of what is displayed. This should help you understand what you are missing
+
+#Target listsentences
+With Target using this, a list of allowed combinations of sentences will be given. Assuming the default ones, we will put this into practice
+
+#Target talk miss leave
+Now Target should be saying something akin of "May I take a leave, Miss"
+
+With this, we will now clean everything to start from a clean slate
+#Target restrainedspeech (only if you activated it doing the Intense part)
+#Target curseitem torso
+#Target nickname
+Are used by the owner and then
+#Target owner [ID]
+By Target
+
+From this, you are at your starting point and can start using the curse
+
+
+These examples should be enough to understand the principle.
