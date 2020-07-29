@@ -256,41 +256,57 @@ Not all functions are easy to make use correctly, so some example uses are given
 As a reminder, you use a command with #[Name of the person you are whispering to, or your name if a wearer function] [Function name] [Parameters, if any]. In our case, we will assume we are targeting a character named "Target", who is the only one who need the Curse installed. The functions will be applied as they go so to stay coherent if you do these all in order. You can copy these and replace the name to follow this tutorial with a friend / victim to get an idea on how it work.
 
 #Target wardrobev2
+
 This function should be used by Target. This gives access to an upgraded wardrobe, and is the typical example of a toggle function. Using it again will remove access to it, but really, it is by far the best reason to use Curse
 
 #Target owner [ID]
+
 Again, Target is the one using this function and gives almost full access to the other person. You need to give their ID so the final result should be like #Target owner 12345
 
 #Target showowners
+
 Both can use this function, it will confirm that our new owner has been set correctly. If not, repeat the previous command with the first ID to remove the wrongly added Owner
 
 #Target nickname [NewName]
+
 The new owner can now define her visible name for Target. Note that this won't change the name to use for commands!
 
 For this command, put a binding on Target's torso, such as a harness
+
 #Target curseitem torso 1
+
 The harness on Target will be cursed for one hour. Target should try to remove it to understand the effect
 
 For these commands onward, we assume you are using Intense mode. You can read it still if you desire not use it.
 
 #Target restrainedspeech
+
 The Owner using this on Target will limit her ability to speak. Trying should punish Target
 
 #Target talk
+
 Target need to use this. When using this, normally the command will fail. However, take a note of what is displayed. This should help you understand what you are missing
 
 #Target listsentences
+
 With Target using this, a list of allowed combinations of sentences will be given. Assuming the default ones, we will put this into practice
 
 #Target talk miss leave
+
 Now Target should be saying something akin of "May I take a leave, Miss"
 
 With this, we will now clean everything to start from a clean slate
+
 #Target restrainedspeech (only if you activated it doing the Intense part)
+
 #Target curseitem torso
+
 #Target nickname
+
 Are used by the owner and then
+
 #Target owner [ID]
+
 By Target
 
 From this, you are at your starting point and can start using the curse
